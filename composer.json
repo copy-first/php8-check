@@ -1,0 +1,17 @@
+{
+    "name": "copy-first/php8-check",
+    "description": "Reads an old PHP site and lists what breaks on PHP 8: file, line, reason and fix. Nothing is executed.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["php8", "migration", "upgrade", "compatibility", "static analysis"],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "ext-tokenizer": "*"
+    },
+    "autoload": {
+        "psr-4": { "CopyFirst\\Php8Check\\": "src/" }
+    },
+    "bin": ["bin/php8-check"],
+    "scripts": { "test": "php tests/run.php" }
+}

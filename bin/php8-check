@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+if (PHP_VERSION_ID < 80100) {
+    fwrite(STDERR, "php8-check needs PHP 8.1 or newer, this is " . PHP_VERSION . ".\n");
+    exit(2);
+}
+if (!extension_loaded('tokenizer') || !extension_loaded('mbstring')) {
+    fwrite(STDERR, "php8-check needs the tokenizer and mbstring extensions.\n");
+    exit(2);
+}
+require __DIR__ . '/../src/Tables.php';
+require __DIR__ . '/../src/SourceFile.php';
+require __DIR__ . '/../src/Checker.php';
+require __DIR__ . '/../src/Cli.php';
+
+ini_set('memory_limit', '-1');
+
+exit((new CopyFirst\Php8Check\Cli())->run(array_slice($argv, 1)));
