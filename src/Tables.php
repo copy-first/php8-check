@@ -73,6 +73,39 @@ final class Tables
         $add('8.0', null, '~The object is freed automatically; delete the call', 'openssl_x509_free openssl_pkey_free openssl_free_key shmop_close');
         $add('8.0', null, 'the ZipArchive class', 'zip_open zip_close zip_read zip_entry_open zip_entry_close zip_entry_read zip_entry_name zip_entry_filesize zip_entry_compressedsize zip_entry_compressionmethod');
         $add('8.0', null, '~External entities are off by default; delete the call', 'libxml_disable_entity_loader');
+        // 8.0, extensions pgsql and enchant
+        foreach ([
+            'pg_errormessage' => 'pg_last_error',
+            'pg_numrows' => 'pg_num_rows',
+            'pg_numfields' => 'pg_num_fields',
+            'pg_cmdtuples' => 'pg_affected_rows',
+            'pg_fieldname' => 'pg_field_name',
+            'pg_fieldsize' => 'pg_field_size',
+            'pg_fieldtype' => 'pg_field_type',
+            'pg_fieldnum' => 'pg_field_num',
+            'pg_result' => 'pg_fetch_result',
+            'pg_fieldprtlen' => 'pg_field_prtlen',
+            'pg_fieldisnull' => 'pg_field_is_null',
+            'pg_freeresult' => 'pg_free_result',
+            'pg_getlastoid' => 'pg_last_oid',
+            'pg_locreate' => 'pg_lo_create',
+            'pg_lounlink' => 'pg_lo_unlink',
+            'pg_loopen' => 'pg_lo_open',
+            'pg_loclose' => 'pg_lo_close',
+            'pg_loread' => 'pg_lo_read',
+            'pg_lowrite' => 'pg_lo_write',
+            'pg_loreadall' => 'pg_lo_read_all',
+            'pg_loimport' => 'pg_lo_import',
+            'pg_loexport' => 'pg_lo_export',
+            'pg_setclientencoding' => 'pg_set_client_encoding',
+            'pg_clientencoding' => 'pg_client_encoding',
+        ] as $old => $now) {
+            $add('8.0', null, $now . '()', $old);
+        }
+        $add('8.0', null, 'enchant_dict_add()', 'enchant_dict_add_to_personal');
+        $add('8.0', null, 'enchant_dict_is_added()', 'enchant_dict_is_in_session');
+        $add('8.0', null, '~The object is freed automatically; delete the call', 'enchant_broker_free enchant_broker_free_dict');
+        $add('8.0', null, '~There is no replacement; delete the call', 'enchant_broker_set_dict_path enchant_broker_get_dict_path');
         // 8.1 to 8.3
         $add('8.1', null, 'date() or IntlDateFormatter::format()', 'strftime gmstrftime');
         $add('8.1', null, 'date_parse_from_format()', 'strptime');
@@ -87,6 +120,8 @@ final class Tables
         $add('8.4', null, '~Reconnect no longer exists; delete the call', 'mysqli_ping');
         $add('8.4', null, 'the SQL command KILL', 'mysqli_kill');
         $add('8.4', null, 'the SQL command FLUSH', 'mysqli_refresh');
+        $add('8.4', null, 'IntlCalendar::setDate() or IntlCalendar::setDateTime()', 'intlcal_set');
+        $add('8.4', null, 'IntlGregorianCalendar::createFromDate() or IntlGregorianCalendar::createFromDateTime()', 'intlgregcal_create_instance');
         // 8.5
         $add('8.5', null, '~The object is freed automatically; delete the call', 'curl_close curl_share_close finfo_close imagedestroy xml_parser_free');
         $add('8.5', null, 'mysqli_stmt_execute()', 'mysqli_execute');
@@ -127,6 +162,8 @@ final class Tables
         'MB_OVERLOAD_MAIL' => ['7.2', '8.0', 'the mb_* functions'],
         'MB_OVERLOAD_STRING' => ['7.2', '8.0', 'the mb_* functions'],
         'MB_OVERLOAD_REGEX' => ['7.2', '8.0', 'the mb_* functions'],
+        'ENCHANT_MYSPELL' => ['8.0', null, '~Delete it'],
+        'ENCHANT_ISPELL' => ['8.0', null, '~Delete it'],
         'FILTER_SANITIZE_STRING' => ['8.1', null, 'htmlspecialchars() on output, strip_tags() if tags must go'],
         'FILTER_SANITIZE_STRIPPED' => ['8.1', null, 'htmlspecialchars() on output, strip_tags() if tags must go'],
         'FILE_BINARY' => ['8.1', null, '~Delete it'],

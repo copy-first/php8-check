@@ -4,7 +4,7 @@ Reads an old PHP site and lists what breaks on PHP 8: the file, the line, the re
 
 - One command, no packages to install. Needs PHP 8.1 or newer with `tokenizer` and `mbstring`.
 - Your code is only read and split into tokens. It is never included or executed.
-- Covers 346 removed or deprecated functions and about 40 other kinds of change, from PHP 5.3 to 8.6, taken from the `UPGRADING` notes in the PHP source.
+- Covers 378 removed or deprecated functions and about 40 other kinds of change, from PHP 5.3 to 8.6, taken from the `UPGRADING` notes in the PHP source.
 
 ## Quick start
 
@@ -67,16 +67,17 @@ ERROR          3 in   2 files  eval-modifier        e.g. preg_replace() with the
 ERROR          2 in   1 files  removed-constant     e.g. MYSQL_ASSOC was removed in PHP 7.0
 ERROR          1 in   1 files  bare-key             e.g. Array key [counted] without quotes: undefined constant stops the page
 ERROR          1 in   1 files  duplicate-parameter  e.g. Two parameters are called $email
-CHANGED      108 in  24 files  charset              e.g. htmlspecialchars() expects UTF-8 now, but a page of this project is in iso-8859-1: text with ...
+CHANGED      108 in  24 files  charset              e.g. htmlspecialchars() expects UTF-8 now, but a page of this project is in iso-8859-1: text with letters outside a-z is lost
 CHANGED        9 in   9 files  old-constructor      e.g. sql_db() is no longer the constructor: new sql_db runs without it
-CHANGED        5 in   3 files  variable-order       e.g. $$check_var_length[...] now means ${$check_var_length}[...]; PHP 5 read ${$check_var_length[....
-CHANGED        1 in   1 files  short-tag            e.g. Short tag <? (2 in this file): with short_open_tag=Off, the php.ini-development and -producti...
+CHANGED        5 in   3 files  variable-order       e.g. $$check_var_length[...] now means ${$check_var_length}[...]; PHP 5 read ${$check_var_length[...]}
+CHANGED        1 in   1 files  short-tag            e.g. Short tag <? (2 in this file): with short_open_tag=Off, the php.ini-development and -production value, the code is sent to the visitor
 DEPRECATED    38 in   8 files  dynamic-property     e.g. Property $persistency is created without being declared in class sql_db
+DEPRECATED     9 in   2 files  removed-function     e.g. pg_result() is deprecated since PHP 8.0
 DEPRECATED     3 in   3 files  cast                 e.g. The (double) cast is deprecated
 DEPRECATED     2 in   2 files  case-semicolon       e.g. case ends with a semicolon
 DEPRECATED     2 in   2 files  optional-first       e.g. Optional parameter $row stands before the required $query_id
 
-90 files read, PHP 5.2 to 8.5: 256 error, 123 changed, 45 deprecated
+90 files read, PHP 5.2 to 8.5: 256 error, 123 changed, 54 deprecated
 ```
 
 ## Levels
@@ -117,7 +118,7 @@ Run on PHP 8.3.6 with version 1.0.0 in December 2026:
 
 | Project | Files | error | changed | deprecated |
 |---|---|---|---|---|
-| phpBB 2.0.23 | 90 | 256 | 123 | 45 |
+| phpBB 2.0.23 | 90 | 256 | 123 | 54 |
 | WordPress 2.0 | 140 | 90 | 39 | 35 |
 | PunBB, master | 122 | 75 | 3 | 18 |
 | osCommerce 2, master | 436 | 10 | 20 | 121 |
